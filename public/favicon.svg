@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-5 -5 74 74" fill="none">
   <g transform="rotate(-18 32 36)">
-    <path d="M1 36 A31 11 0 0 1 63 36" stroke="#FF5A36" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M1 36 A31 11 0 0 1 63 36" stroke="#F2A33A" stroke-width="3.4" stroke-linecap="round"/>
   </g>
-  <path d="M32 12 L49 20.5 L32 29 L15 20.5 Z" fill="#60A5FA"/>
-  <path d="M15 20.5 L32 29 V52 L15 43.5 Z" fill="#1E3A8A"/>
-  <path d="M49 20.5 L32 29 V52 L49 43.5 Z" fill="#2563EB"/>
+  <path d="M32 12 L49 20.5 L32 29 L15 20.5 Z" fill="#117A8B"/>
+  <path d="M15 20.5 L32 29 V52 L15 43.5 Z" fill="#0B2545"/>
+  <path d="M49 20.5 L32 29 V52 L49 43.5 Z" fill="#0E4F68"/>
   <path d="M15 20.5 L32 29 L49 20.5 M32 29 V52" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
   <g transform="rotate(-18 32 36)">
-    <path d="M63 36 A31 11 0 0 1 1 36" stroke="#FF5A36" stroke-width="3.4" stroke-linecap="round"/>
-    <circle cx="51.9" cy="44.4" r="5" fill="#FF5A36"/>
+    <path d="M63 36 A31 11 0 0 1 1 36" stroke="#F2A33A" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="51.9" cy="44.4" r="5" fill="#F2A33A"/>
   </g>
 </svg>

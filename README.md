@@ -2,6 +2,8 @@
 
 Versione React del prototipo realizzato in Claude Design. Logica, schermate, 5 profili demo e dati dimostrativi sono gli stessi.
 
+Revisione: termini allineati alle consegne (viaggio, conducente, committente, centrale operativa, alert), personas Nelo Popescu (conducente) e Maria Rossi (responsabile della sicurezza), alert di previsione sul carico AL-3305 con azioni proposte, conferma del conducente sullo schermo di bordo, registro del viaggio, Assistente e supporto h24.
+
 ## File
 
 | File | Contenuto |

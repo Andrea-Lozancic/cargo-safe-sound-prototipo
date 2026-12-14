@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap");
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -23,6 +23,8 @@ h1:focus{outline:none}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic-sm{width:16px;height:16px}
 .ic-lg{width:22px;height:22px}
+/* icone piene a due toni (Home e barra del conducente) */
+.ic.ic-b{fill:currentColor;stroke:none}
 .h1{font-family:Manrope,Inter,sans-serif;font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:#0B2545}
 .h2{font-family:Manrope,Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.35;color:#0B2545}
 .h3{font-family:Manrope,Inter,sans-serif;font-size:15px;font-weight:700;color:#0B2545}
@@ -40,7 +42,7 @@ h1:focus{outline:none}
 .btn-navy:hover{background:#163A63}
 .btn-sm{min-height:32px;padding:0 12px;font-size:13px;border-radius:10px}
 .btn-block{width:100%;min-height:44px}
-.btn:disabled{background:#E6ECF0;color:#647586;border-color:#E6ECF0;cursor:not-allowed}
+.btn:disabled,.btn[aria-disabled="true"]{background:#E6ECF0;color:#647586;border-color:#E6ECF0;cursor:not-allowed}
 .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid #D3DDE4;background:#fff;color:#0B2545;cursor:pointer;flex:none}
 .icon-btn:hover{background:#DCE6EC}
 .icon-btn .dotn{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F2A33A;color:#0B2545;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -254,7 +256,7 @@ h1:focus{outline:none}
 .radio{display:flex;gap:10px;align-items:center;min-height:42px;padding:0 12px;border:1px solid #D3DDE4;border-radius:12px;cursor:pointer;font-size:14px}
 .radio:hover{border-color:#7D8E9E;background:#F5F8FA}
 .radio input{width:18px;height:18px;margin:0;accent-color:#117A8B;flex:none}
-.toast-region{position:fixed;right:24px;bottom:24px;z-index:60;max-width:460px;width:calc(100% - 48px);pointer-events:none}
+.toast-region{position:fixed;right:24px;bottom:92px;z-index:60;max-width:460px;width:calc(100% - 48px);pointer-events:none}
 .toast{display:flex;gap:12px;align-items:flex-start;background:#0B2545;color:#fff;border-radius:14px;padding:14px 12px 14px 16px;box-shadow:0 1px 3px rgba(11,37,69,.12);pointer-events:auto;font-size:14px}
 .toast-btn{background:transparent;color:#F2A33A;border:1px solid #F2A33A;min-height:32px;padding:0 12px;border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .toast-btn:hover{background:#163A63}
@@ -311,7 +313,20 @@ h1:focus{outline:none}
 .tile{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-radius:20px;padding:6px;text-align:center}
 .tile-ic{position:relative;width:112px;max-width:100%;aspect-ratio:1;flex:none;border-radius:26%;background:#F5F8FA;color:#0B2545;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tile-ic .ic{width:44px;height:44px}
-.tile:hover .tile-ic{background:#DCE6EC}
+.tile:hover .tile-ic{filter:brightness(1.1)}
+/* menù iniziale a icone colorate su sfondo sfumato, come la schermata principale di uno schermo di bordo */
+.cp-side .tiles{border-radius:24px;padding:22px 14px;background:radial-gradient(circle at 15% 18%,rgba(17,122,139,.6),transparent 46%),radial-gradient(circle at 88% 28%,rgba(242,163,58,.38),transparent 42%),radial-gradient(circle at 58% 100%,rgba(76,141,245,.42),transparent 52%),#0E2A4D}
+.tile-ic{border-radius:23%;color:#fff;background:linear-gradient(#22A8BA,#117A8B);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.28)}
+.tile-ic .ic{stroke-width:2.2}
+.tiles li:nth-child(2) .tile-ic{background:linear-gradient(#5B9BF7,#2F5FD0)}
+.tiles li:nth-child(3) .tile-ic{background:linear-gradient(#F8C065,#EE9A22);color:#0B2545}
+.tiles li:nth-child(4) .tile-ic{background:linear-gradient(#F27D74,#D64545)}
+.tiles li:nth-child(5) .tile-ic{background:linear-gradient(#9484F2,#5B4BC9)}
+.tiles li:nth-child(6) .tile-ic{background:linear-gradient(#5CC98A,#1F9D62)}
+.tiles li:nth-child(7) .tile-ic{background:linear-gradient(#F39AC6,#C9488F)}
+.tiles li:nth-child(8) .tile-ic{background:linear-gradient(#56657A,#2A3A50)}
+.tile-l{padding:3px 10px;border-radius:8px;background:rgba(11,37,69,.6);line-height:1.3}
+.tile-n{top:-8px;right:-8px;min-width:26px;height:26px;background:#D64545;color:#fff;border:0;font-size:14px}
 .drv-due{max-width:760px;width:100%;display:flex;align-items:stretch;gap:0;border-radius:24px;background:#F2A33A;color:#0B2545;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
 .drv-due-time{display:flex;flex-direction:column;justify-content:center;padding:20px 28px;background:#0B2545;color:#fff;margin:8px;border-radius:18px;flex:none}
 .drv-due-lbl{font-size:13px;font-weight:600;color:#F2A33A}
@@ -425,6 +440,226 @@ h1:focus{outline:none}
 .chat-m.me{margin-left:32px;background:#DCE6EC;border-color:#DCE6EC}
 .chat-m.bot{margin-right:32px;background:#fff}
 .chat-f{padding:16px;border-top:1px solid #D3DDE4;display:flex;flex-direction:column;gap:12px}
-.chat-fab{position:fixed;right:24px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:#60A5FA;color:#0B2545;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(11,37,69,.12)}
-.chat-fab:hover{background:#3B8EF5}
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:35;width:56px;height:56px;border-radius:50%;border:0;background:#117A8B;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(11,37,69,.12)}
+.chat-fab:hover{background:#0E4F68}
 .chat-fab .ic{width:26px;height:26px}
+/* Home del conducente a tutto schermo: sfondo sfumato, due riquadri informativi e icone grandi.
+   Pensata per lo schermo di bordo (circa 1024×768). */
+.drv-home.hs{background:none;border-radius:0;min-height:calc(100vh - 24px - 78px);height:calc(100vh - 24px - 78px);padding:16px 24px;gap:8px;justify-content:center}
+.hs-widgets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;flex:none}
+.hs-w{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 22px;border-radius:26px;border:1px solid rgba(255,255,255,.14);background:#15345A;color:#fff;font:inherit;cursor:pointer}
+.hs-w:hover{background:#1B3D66}
+.hs-w:focus-visible{outline:3px solid #F2A33A;outline-offset:2px}
+.hs-w-l{font-size:15px;font-weight:600;color:#F2A33A}
+.hs-w-v{font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.hs-w-t{font-size:16px;font-weight:700;margin-top:4px}
+.hs-w-u{font-size:15px;font-weight:500;color:rgba(255,255,255,.8)}
+.hs-late{color:#F2A33A}
+.hs-trend.ic{width:.8em;height:.8em;margin-left:6px;vertical-align:-.04em}
+/* fascia del limite: 0% = minimo, 100% = massimo consentito */
+.hs-band{display:block;align-self:stretch;height:6px;margin:6px 0 2px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+.hs-band>span{display:block;height:100%;border-radius:inherit;background:#4FC3CF}
+.hs-cargo.warn .hs-band>span{background:#F2A33A}
+.hs-cargo.crit .hs-band>span{background:#F27D74}
+.hs-cargo.warn .hs-state{color:#F2A33A}
+.hs-cargo.crit .hs-state{color:#FF9B93}
+.cp-cargo{padding-left:22px;border-left:1px solid #D3DDE4}
+.cp-cargo.warn .cp-trip-v{color:#9A5B00}
+.cp-cargo.crit .cp-trip-v{color:#B3261E}
+/* la griglia riempie larghezza e altezza rimaste: 4 colonne x 2 righe */
+.hs .tiles{max-width:none;width:100%;container-type:size;flex:0 1 522px;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;align-content:start;gap:6px 20px}
+.hs .tiles li{min-height:0}
+.hs .tile{font-size:18px;gap:8px;height:100%;padding:0;justify-content:center}
+/* lato = meta' altezza della griglia meno etichetta (38px), con tetto a 220px */
+.hs .tile-ic{width:min(220px,calc((100cqh - 6px) / 2 - 38px));flex:none;aspect-ratio:1;border-radius:23%}
+.hs .tile-ic .ic{width:64%;height:64%}
+/* pagina Mappa del conducente: navigatore a tutto schermo */
+.drv-fullmap .cp-map{position:absolute;inset:0;border-radius:0;min-height:0;aspect-ratio:auto}
+.drv-seg{position:absolute;right:16px;bottom:44px;z-index:500;box-shadow:0 2px 8px rgba(11,37,69,.25)}
+.drv-seg button{min-height:44px;padding:0 18px;font-size:15px}
+
+/* dettaglio alert del conducente: cosa succede, valori, cosa fare */
+.drv-al{display:flex;flex-direction:column;gap:10px}
+.drv-al .h3{margin-top:8px}
+.drv-al-p{font-size:17px;line-height:1.5;max-width:68ch}
+.drv-al-nums{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:4px 0 0;padding:0}
+.drv-al-nums li{display:flex;flex-direction:column}
+.drv-al-nums .num{font-size:30px;font-weight:700;line-height:1.1;color:#0B2545}
+/* popup istruzione: valori del carico sotto l'azione */
+.di-load{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:12px;background:#FFF4E0;color:#5C3A00;font-size:16px;font-weight:600}
+.di-load .num{font-size:22px;font-weight:700;color:#0B2545}
+
+/* schermo di bordo: con un popup aperto gli avvisi salgono in alto, lontano dai pulsanti */
+body:has(.overlay.drv) .toast-region{top:24px;bottom:auto}
+.di-off{padding:10px 14px;border-radius:12px;background:#FDECEA;color:#8A1C14;font-size:15px;font-weight:600}
+.dock-net{color:#C5D3E0}
+.dock-net.off{color:#F2A33A;font-weight:700}
+
+/* ===== Pagine interne del conducente: tema scuro come la Home, testo da leggere a colpo d'occhio =====
+   Superfici: fondo #0B2545, schede #15345A, bordi bianchi al 14%. Testo #E6EDF3, secondario #AFC0D0, link #7FD3DE. */
+.shell.drv .content{background:#0B2545}
+.shell.drv main{color:#E6EDF3}
+.shell.drv main .h1,.shell.drv main .h2,.shell.drv main .h3,.shell.drv main .strong,.shell.drv main .label,.shell.drv main .kpi-val,.shell.drv main .big-num,.shell.drv main .drv-al-nums .num{color:#fff}
+.shell.drv main .muted,.shell.drv main .tt,.shell.drv main .unit,.shell.drv main .kpi-label,.shell.drv main .help,.shell.drv main .dl dt,.shell.drv main .gt-head .gt-c{color:#AFC0D0}
+.shell.drv main .linkbtn,.shell.drv main .kpi-link,.shell.drv main .btn-ghost{color:#7FD3DE}
+.shell.drv main .linkbtn:hover,.shell.drv main .btn-ghost:hover{color:#fff;background:transparent}
+.shell.drv main .card,.shell.drv main .kpi,.shell.drv main .status-hero,.shell.drv main .bn-info,.shell.drv main .bn-pred,.shell.drv main .qmsg,.shell.drv main .icon-btn{background:#15345A;border-color:rgba(255,255,255,.14);color:inherit}
+.shell.drv main .bn-pred{border-color:#7FD3DE}
+.shell.drv main .kpi:hover,.shell.drv main .qmsg:hover,.shell.drv main .icon-btn:hover,.shell.drv main .gt-click:hover,.shell.drv main .gt-click:focus-within{background:#1B3D66}
+.shell.drv main .card-h,.shell.drv main .gt-row,.shell.drv main .tabs{border-color:rgba(255,255,255,.12)}
+.shell.drv main .gt-head,.shell.drv main .seg,.shell.drv main .timescale,.shell.drv main .input,.shell.drv main .select,.shell.drv main .textarea{background-color:#102B4C;border-color:rgba(255,255,255,.3);color:#fff}
+.shell.drv main .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.shell.drv main .gt-sel{background:#1F4A70}
+.shell.drv main .banner{color:#E6EDF3}
+.shell.drv main .status-hero.att,.shell.drv main .bn-crit,.shell.drv main .bn-warn{background:#3A3020;border-color:#F2A33A}
+.shell.drv main .bn-ok{background:#123F4A;border-color:#2F7F8C}
+.shell.drv main .bn-err{background:#4A2226;border-color:#F27D74}
+.shell.drv main .bn-missing{background:#1C3550;border-color:#8A9AA9}
+.shell.drv main .bn-crit .bi,.shell.drv main .bn-warn .bi{color:#F2A33A}
+.shell.drv main .bn-info .bi,.shell.drv main .bn-pred .bi,.shell.drv main .bn-ok .bi{color:#7FD3DE}
+.shell.drv main .bn-err .bi{color:#FF9B93}
+.shell.drv main .bn-missing .bi{color:#AFC0D0}
+.shell.drv main .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.shell.drv main .btn-secondary:hover{background:rgba(255,255,255,.1)}
+.shell.drv main .tab{color:#AFC0D0}
+.shell.drv main .tab:hover{color:#fff;background:#15345A}
+.shell.drv main .tab[aria-selected="true"]{color:#fff;border-bottom-color:#F2A33A}
+.shell.drv main .seg button{color:#AFC0D0}
+.shell.drv main .seg button:hover{color:#fff;background:#1B3D66}
+.shell.drv main .seg button[aria-pressed="true"]{background:#fff;color:#0B2545}
+.shell.drv main .chip{border-color:rgba(255,255,255,.4)}
+.shell.drv main .p-done{border-color:rgba(255,255,255,.5)}
+.shell.drv main .step{background:transparent;border-color:rgba(255,255,255,.3);color:#AFC0D0}
+.shell.drv main .step-done{background:#123F4A;border-color:#2F7F8C;color:#7FD3DE}
+.shell.drv main .step-cur{background:#fff;border-color:#fff;color:#0B2545}
+.shell.drv main .route-bar .node,.shell.drv main .tm-ok{background:#15345A !important;border-color:#fff}
+.shell.drv main .route-bar .truck{border-color:#15345A}
+.shell.drv main .skel{background:#1B3D66}
+/* grafici: gli attributi SVG cedono al CSS */
+.shell.drv main .chart-svg text{fill:#AFC0D0}
+.shell.drv main .chart-svg path[stroke="#0B2545"]{stroke:#fff}
+.shell.drv main .chart-svg [stroke="#0C5E6B"]{stroke:#7FD3DE}
+.shell.drv main .chart-svg text[fill="#0C5E6B"]{fill:#7FD3DE}
+.shell.drv main .chart-svg rect[fill="#E2F2F4"]{fill:rgba(79,195,207,.18)}
+.shell.drv main .chart-svg rect[fill="#DCE6EC"]{fill:#1F4A70}
+/* testo minimo 15-16 px sullo schermo di bordo */
+.shell.drv main .small,.shell.drv main .dl{font-size:16px}
+.shell.drv main .xs,.shell.drv main .gt-head .gt-c,.shell.drv main .crumbs ol{font-size:15px}
+.shell.drv main .pill{font-size:14px;padding:4px 12px}
+.shell.drv main .h1{font-size:30px}
+.shell.drv main .h2{font-size:20px}
+.shell.drv main .h3{font-size:18px}
+.shell.drv main .unit{font-size:17px}
+
+/* elenchi del conducente: schede grandi, una per riga */
+.drv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.drv-card{display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#15345A;color:#E6EDF3;font:inherit;text-align:left;cursor:pointer}
+.drv-card:hover{background:#1B3D66}
+.drv-card:focus-visible{outline:3px solid #F2A33A;outline-offset:2px}
+.drv-card.closed{background:transparent}
+.drv-card-b{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.drv-card-t{font-family:Manrope,Inter,sans-serif;font-size:22px;font-weight:700;line-height:1.25;color:#fff}
+.drv-card-u{font-size:16px;color:#AFC0D0}
+.drv-card-go{width:28px;height:28px;flex:none;color:#AFC0D0}
+.drv-sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.drv-sen{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:20px}
+.drv-sen.warn{border:2px solid #F2A33A}
+.drv-sen.crit{border:2px solid #F27D74}
+.drv-sen-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.drv-sen-v{font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.drv-sen-u{font-size:16px}
+.drv-band{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.drv-band>span{display:block;height:100%;border-radius:inherit;background:#4FC3CF}
+.drv-sen.warn .drv-band>span{background:#F2A33A}
+.drv-sen.crit .drv-band>span{background:#F27D74}
+.ink{color:#0B2545}
+.route-lbl{font-size:13px}
+.shell.drv main .ink{color:#fff}
+/* riquadri chiari sopra la mappa: restano chiari, testo scuro e piu' grande */
+.shell.drv main .nav-eta .muted,.shell.drv main .nav-gps{color:#4B5D70}
+.shell.drv main .nav-eta,.shell.drv main .nav-gps{font-size:14px}
+.shell.drv main .nav-step{font-size:15px}
+.shell.drv main .route-lbl{font-size:16px}
+.lgd-plan{background:#0B2545}
+/* scala ETA nel tema scuro: pianificato in bianco, banda tenue, etichette leggibili */
+.shell.drv main .ts-tick span{color:#AFC0D0;font-size:14px}
+.shell.drv main .ts-legend{color:#E6EDF3;font-size:15px}
+.shell.drv main .ts-plan,.shell.drv main .ts-plan-l,.shell.drv main .lgd-plan{background:#fff;color:#0B2545}
+.shell.drv main .ts-band{background:rgba(79,195,207,.18)}
+.shell.drv main .cp-trip-l{font-size:15px}
+
+/* pagina Centrale del conducente: chiamata grande, poi messaggi rapidi da un tocco */
+.drv-ctr{display:flex;flex-direction:column;gap:12px}
+.shell.drv main .drv-call{min-height:72px;font-size:20px}
+.shell.drv main .drv-call .ic{width:26px;height:26px}
+.drv-qr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drv-qr-b{width:100%;min-height:72px;padding:12px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:#102B4C;color:#fff;font:inherit;font-size:18px;font-weight:600;text-align:left;cursor:pointer}
+.drv-qr-b:hover{background:#1B3D66}
+.drv-qr-b:focus-visible{outline:3px solid #F2A33A;outline-offset:2px}
+.drv-qr-b[aria-disabled="true"]{color:#8A9AA9;border-style:dashed;cursor:not-allowed}
+.drv-ctr .ct-list p{font-size:17px}
+
+/* ===== Rifinitura conducente ===== */
+/* badge: un solo stile per i conteggi (ambra, testo blu), come nel dock e sulla campanella */
+.tile-n{background:#F2A33A;color:#0B2545}
+/* avvisi a bordo: testo e bersagli grandi */
+body:has(.shell.drv) .toast{font-size:16px}
+body:has(.shell.drv) .toast-x{width:48px;height:48px}
+body:has(.shell.drv) .toast-btn{min-height:48px;padding:0 16px;font-size:16px}
+/* popup a bordo nel tema scuro delle pagine */
+.overlay.drv .dialog{background:#15345A;color:#E6EDF3}
+.overlay.drv .dlg-h,.overlay.drv .dlg-f{border-color:rgba(255,255,255,.12)}
+.overlay.drv .h2,.overlay.drv .h3,.overlay.drv .strong,.overlay.drv .label,.overlay.drv .dm-text,.overlay.drv legend{color:#fff}
+.overlay.drv .muted{color:#AFC0D0}
+.overlay.drv .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.overlay.drv .btn-secondary:hover{background:rgba(255,255,255,.1)}
+.overlay.drv .btn:disabled,.overlay.drv .btn[aria-disabled="true"]{background:#1C3550;color:#8A9AA9;border-color:rgba(255,255,255,.2)}
+.overlay.drv .di-load{background:#3A3020;color:#F7D9A8}
+.overlay.drv .di-load .num{color:#fff}
+.overlay.drv .di-off{background:#4A2226;color:#FFD2CD}
+.overlay.drv .qmsg{background:#102B4C;color:#fff;border-color:rgba(255,255,255,.3)}
+/* assistente del conducente: scuro, testo 16 px, pulsanti da 48 px in su */
+.chat.chat-drv{background:#15345A;color:#E6EDF3;border-color:rgba(255,255,255,.14)}
+.chat-drv .chat-h,.chat-drv .chat-f{border-color:rgba(255,255,255,.14)}
+.chat-drv .h3,.chat-drv .label{color:#fff;font-size:18px}
+.chat-drv .muted{color:#AFC0D0}
+.chat-drv .xs{font-size:14px}
+.chat-drv .chat-b{font-size:16px}
+.chat-drv .chat-m{border-color:rgba(255,255,255,.14)}
+.chat-drv .chat-m.bot{background:#102B4C}
+.chat-drv .chat-m.me{background:#1F4A70;border-color:#1F4A70}
+.chat-drv .input{background:#102B4C;color:#fff;border-color:rgba(255,255,255,.3);min-height:52px;font-size:16px}
+.chat-drv .input::placeholder{color:#8A9AA9}
+.chat-drv .icon-btn{background:#102B4C;color:#fff;border-color:rgba(255,255,255,.3);width:48px;height:48px}
+.chat-drv .btn-sm{min-height:52px;padding:0 18px;font-size:16px;border-radius:14px}
+.chat-drv .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.overlay.drv .small{font-size:15px}
+.overlay.drv .xs{font-size:14px}
+/* con l'assistente aperto gli avvisi stanno a sinistra del pannello, non sopra il campo di testo */
+body:has(.chat-drv) .toast-region{right:424px}
+
+/* dock con etichette: icona sopra, nome sotto (14 px), bersagli 84x66 */
+.dock-list{gap:8px}
+.dock-btn{width:84px;height:66px;flex-direction:column;gap:4px}
+.dock-btn .ic{width:26px;height:26px}
+.dock-l{font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.dock .dock-n{top:3px;right:6px}
+@media (max-width:820px){.dock-l{display:none}.dock-btn{width:48px;height:48px}}
+.overlay.drv .dlg-b{font-size:16px}
+
+/* istruzione in corso: striscia scura come il resto dello schermo di bordo, sopra ogni pagina */
+.di-run-w{padding:12px 24px 0}
+.di-run{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:20px;background:#15345A;border:1px solid #F2A33A;color:#E6EDF3}
+.di-run-k{font-size:14px;font-weight:700;color:#F2A33A}
+.di-run-t{font-size:18px;font-weight:700;color:#fff}
+.di-run-d{font-size:16px}
+.di-run .btn{min-height:56px;padding:0 28px;font-size:18px;border-radius:14px;flex:none}
+/* Home: occupa lo spazio che resta sotto striscia e avvisi, le tessere si restringono invece di uscire */
+/* stessa cosa per il navigatore a tutto schermo (altezza fissa in FleetMap.css) */
+@media (min-width:821px){.shell.drv main.page:has(.drv-home.hs),.shell.drv main.page:has(.drv-fullmap){flex:1 1 auto;min-height:0}.drv-home.hs,.shell.drv .drv-fullmap{height:auto;min-height:0;flex:1 1 auto}}
+/* Home su fondo pieno: l'etichetta delle tessere non ha piu' bisogno del fondino per leggersi */
+.hs .tile-l{background:none}
+/* arrivo previsto del conducente: un orario grande e la forchetta, senza tabelle del modello */
+.drv-eta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:640px}
+.drv-eta-v{font-family:Manrope,Inter,sans-serif;font-size:64px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#fff}
+.drv-eta-r{font-size:20px;font-weight:600;color:#E6EDF3}
