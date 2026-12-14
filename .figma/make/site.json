@@ -1,0 +1,10 @@
+{
+  "description": "The web app’s purpose and audience aren’t specified; the request only describes initial project setup and deployment verification.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

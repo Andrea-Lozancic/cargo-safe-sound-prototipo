@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# No lockfile is committed, so use a regular npm install.
+exec npm install --no-audit --no-fund

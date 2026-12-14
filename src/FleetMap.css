@@ -1,0 +1,34 @@
+/* Stili circoscritti al widget mappa (Leaflet). Non modificano le regole globali esistenti. */
+.map .lf-map{position:absolute;inset:0;z-index:0}
+.map .lf-map .leaflet-container{width:100%;height:100%;background:#A9D3F1;font-family:Inter,system-ui,sans-serif}
+.cp-map .lf-map{position:absolute;inset:0;z-index:0}
+.cp-map .lf-map .leaflet-container{width:100%;height:100%;background:#F2EFE7;font-family:Inter,system-ui,sans-serif}
+.cp-map .cp-banner,.cp-map .cp-trip{z-index:500}
+.lf-nav-truck{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#0B2545;border:3px solid #117A8B;box-shadow:0 0 0 8px rgba(17,122,139,.18),0 4px 12px rgba(11,37,69,.28);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.lf-nav-truck svg{width:22px;height:22px}
+/* annulla, solo dentro Leaflet, la regola esistente `.map svg` pensata per la vecchia mappa stilizzata */
+.map .lf-map svg{position:static;inset:auto;width:auto;height:auto}
+.lf-map .lf-icon{background:none;border:0}
+.lf-map .lf-mk{left:0;top:0;white-space:nowrap}
+.lf-map .lf-mk svg{width:12px;height:12px;flex:none}
+.lf-map .mk-stop.lf-mk{cursor:pointer}
+.lf-map .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 10px 26px rgba(11,37,69,.22)}
+.lf-map .leaflet-popup-content{margin:12px 14px;min-width:210px;font-size:14px;line-height:1.45;color:#13263B}
+.lf-map .lf-pop{display:flex;flex-direction:column;gap:6px}
+.lf-map .lf-pop p{margin:0}
+.lf-map .lf-city{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 4px rgba(11,37,69,.2);color:#0B2545;font-weight:700;font-size:11px;padding:2px 6px}
+.lf-map .lf-city::before{display:none}
+.lf-map .leaflet-control-zoom a{color:#0B2545}
+.lf-map .leaflet-control-attribution{font-size:10px}
+/* vista navigatore nella pagina dettaglio spedizione */
+.nav-view .lf-map{position:absolute;inset:0;z-index:0}
+.nav-view .lf-map .leaflet-container{width:100%;height:100%;background:#F2EFE7;font-family:Inter,system-ui,sans-serif}
+.nav-view .nav-banner,.nav-view .nav-eta,.nav-view .nav-gps{z-index:500}
+.nav-view .nav-gps{left:12px;bottom:12px;max-width:calc(100% - 220px)}
+/* Mappa Autista: percorso completo a tutto schermo */
+.page:has(.drv-fullmap){max-width:none;padding:0}
+.drv-fullmap{position:relative;margin:0;height:calc(100vh - 24px - 78px);min-height:420px;background:#A9D3F1}
+.drv-fullmap .lf-map{position:absolute;inset:0;z-index:0}
+.drv-fullmap .lf-map .leaflet-container{width:100%;height:100%;background:#A9D3F1;font-family:Inter,system-ui,sans-serif}
+.drv-route-box{position:absolute;top:16px;right:16px;z-index:500;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.96);color:#0B2545;border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px rgba(11,37,69,.3);max-width:min(280px,calc(100% - 32px))}
+.drv-route-box p{margin:0;display:flex;flex-direction:column;line-height:1.25}
