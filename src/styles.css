@@ -416,3 +416,15 @@ h1:focus{outline:none}
 .select{-webkit-appearance:none;appearance:none;padding-right:40px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2545' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;text-overflow:ellipsis}
 .select:disabled{background-color:#F5F8FA;opacity:.7}
 .shell.drv .content .select,.overlay.drv .select{padding-right:48px;background-position:right 18px center;background-size:20px 20px}
+
+/* Assistente */
+.chat{position:fixed;right:0;top:0;bottom:0;z-index:40;width:min(400px,100%);background:#fff;border-left:1px solid #D3DDE4;display:flex;flex-direction:column}
+.chat-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #D3DDE4}
+.chat-b{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.chat-m{border:1px solid #D3DDE4;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.chat-m.me{margin-left:32px;background:#DCE6EC;border-color:#DCE6EC}
+.chat-m.bot{margin-right:32px;background:#fff}
+.chat-f{padding:16px;border-top:1px solid #D3DDE4;display:flex;flex-direction:column;gap:12px}
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:#60A5FA;color:#0B2545;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(11,37,69,.12)}
+.chat-fab:hover{background:#3B8EF5}
+.chat-fab .ic{width:26px;height:26px}
