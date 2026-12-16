@@ -3,7 +3,7 @@
    Riceve i dati già calcolati da App.mapData() (stessi mock usati dagli altri widget)
    e si adatta al contenitore `.map` esistente senza alterarne dimensioni o posizione. */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MapContainer, TileLayer, Polyline, Marker, Popup, CircleMarker, Tooltip, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Polyline, Marker, Popup, CircleMarker, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './FleetMap.css';
@@ -56,10 +56,52 @@ function roads(id, pts) {
 }
 
 const iconCache = {};
-function icon(cls, label, truck) {
-  const key = cls + '|' + label + '|' + (truck ? 1 : 0);
-  if (!iconCache[key]) iconCache[key] = L.divIcon({ className: 'lf-icon', iconSize: [0, 0], html: '<span class="mk ' + cls + ' lf-mk">' + (truck ? TRUCK : '') + '<span>' + label + '</span></span>' });
+function icon(cls, label, truck, off) {
+  const o = off || [0, 0], key = cls + '|' + label + '|' + (truck ? 1 : 0) + '|' + o.join(',');
+  if (!iconCache[key]) iconCache[key] = L.divIcon({ className: 'lf-icon', iconSize: [0, 0], iconAnchor: [-o[0], -o[1]], popupAnchor: o, html: '<span class="mk ' + cls + ' lf-mk">' + (truck ? TRUCK : '') + '<span>' + label + '</span></span>' });
   return iconCache[key];
+}
+
+/* segnaposti vicini: il più a rischio resta sul punto vero, gli altri si spostano nel primo posto libero */
+const MK_W = 78, MK_H = 30; // ingombro di un segnaposto «🚚 24021» più 4 px di aria
+const SLOTS = [[0, 0], [0, -MK_H], [0, MK_H], [MK_W, 0], [-MK_W, 0], [0, -2 * MK_H], [0, 2 * MK_H], [MK_W, -MK_H], [-MK_W, -MK_H], [MK_W, MK_H], [-MK_W, MK_H],
+  [0, -3 * MK_H], [0, 3 * MK_H], [2 * MK_W, 0], [-2 * MK_W, 0], [MK_W, -2 * MK_H], [-MK_W, -2 * MK_H], [MK_W, 2 * MK_H], [-MK_W, 2 * MK_H]]; // anelli più larghi quando a zoom basso i posti vicini sono pieni
+const RANK = { 'mk-high': 0, 'mk-mid': 1, 'mk-low': 2, 'mk-done': 3 };
+function declutter(items) { // items: [{ id, p: [x, y] px, rank }] → { id: [dx, dy] }
+  const placed = [], out = {};
+  items.slice().sort((a, b) => a.rank - b.rank).forEach((it) => {
+    const slot = SLOTS.find(([dx, dy]) => placed.every((q) => Math.abs(it.p[0] + dx - q[0]) >= MK_W || Math.abs(it.p[1] + dy - q[1]) >= MK_H)) || [0, 0];
+    placed.push([it.p[0] + slot[0], it.p[1] + slot[1]]);
+    out[it.id] = slot;
+  });
+  return out;
+}
+
+function Vehicles({ vehicles, stops = [], selId, mode, isNav }) {
+  const map = useMap();
+  const [, redo] = useState(0);
+  useMapEvents({ zoomend: () => redo((n) => n + 1), viewreset: () => redo((n) => n + 1) });
+  const z = map.getZoom();
+  // le soste entrano nel calcolo per ultime: si spostano loro, mai i veicoli
+  const off = isNav ? {} : declutter(vehicles.map((v) => {
+    const pt = map.project(v.cur, z);
+    return { id: v.id, p: [pt.x, pt.y], rank: v.id === selId ? -1 : (RANK[v.cls.split(' ')[0]] ?? 2) };
+  }).concat(stops.map((st, k) => { const pt = map.project(st.ll, z); return { id: 's-' + k, p: [pt.x, pt.y], rank: 9 }; })));
+  const lead = (ll, o) => <Polyline positions={[ll, map.unproject(map.project(ll, z).add(o), z)]} pathOptions={{ color: '#0B2545', weight: 1.5, opacity: 0.8 }} interactive={false} />;
+  return stops.map((st, k) => {
+    const o = off['s-' + k] || [0, 0];
+    return <React.Fragment key={'s-' + k}>{o[0] || o[1] ? lead(st.ll, o) : null}<StopMarker st={st} mode={mode} off={o} /></React.Fragment>;
+  }).concat(vehicles.map((v) => {
+    const o = off[v.id] || [0, 0], moved = o[0] || o[1];
+    const tip = moved ? map.unproject(map.project(v.cur, z).add(o), z) : null;
+    return (
+      <React.Fragment key={'v-' + v.id}>
+        {moved ? <Polyline positions={[v.cur, tip]} pathOptions={{ color: '#0B2545', weight: 1.5, opacity: 0.8 }} interactive={false} /> : null}
+        {moved ? <CircleMarker center={v.cur} radius={3.5} pathOptions={{ color: '#FFFFFF', weight: 1.5, fillColor: '#0B2545', fillOpacity: 1 }} interactive={false} /> : null}
+        <VehicleMarker v={v} pos={v.cur} off={o} mode={mode} isNav={isNav} cls={v.cls + (v.id === selId && mode === 'map' ? ' mk-sel' : '')} />
+      </React.Fragment>
+    );
+  }));
 }
 function navIcon() {
   if (!iconCache.__nav) iconCache.__nav = L.divIcon({ className: 'lf-icon', iconSize: [0, 0], html: '<span class="lf-nav-truck">' + ARROW + '</span>' });
@@ -100,7 +142,7 @@ function Recenter({ selId, posRef }) {
   return null;
 }
 
-function VehicleMarker({ v, pos, mode, cls, isNav }) {
+function VehicleMarker({ v, pos, off, mode, cls, isNav }) {
   const map = useMap();
   const ref = useRef(null);
   useEffect(() => {
@@ -116,14 +158,14 @@ function VehicleMarker({ v, pos, mode, cls, isNav }) {
   }), [v, mode, isNav]);
   const i = v.info;
   return (
-    <Marker ref={ref} position={pos} icon={isNav ? navIcon() : icon(cls, v.label, true)} eventHandlers={handlers} title={v.aria} keyboard={true} zIndexOffset={isNav || cls.indexOf('mk-sel') >= 0 ? 1000 : 0}>
+    <Marker ref={ref} position={pos} icon={isNav ? navIcon() : icon(cls, v.label, true, off)} eventHandlers={handlers} title={v.aria} keyboard={true} zIndexOffset={isNav || cls.indexOf('mk-sel') >= 0 ? 3000 : 2000}>
       <Popup className="lf-popup" autoPan={false}>
         <div className="lf-pop">
           <p className="mono strong" style={{ fontSize: '15px' }}>{i.id}</p>
           <p className="small">{i.origin}{' \u2192 '}{i.dest}</p>
-          <p className="xs muted">{'Veicolo '}<span className="mono">{i.vehicle}</span>{' \u00b7 Autista '}{i.driver}</p>
-          <div className="actions" style={{ gap: '6px' }}><span className={`pill ${i.statusCls}`}>{i.status}</span><span className={`pill ${i.riskCls}`}>{i.riskLabel}</span></div>
-          <p className="small">{i.etaLabel}{' '}<span className="num strong">{i.eta}</span>{' '}<span className="xs muted">{i.delayTxt}</span></p>
+          <p className="xs muted">{'Veicolo '}<span className="mono">{i.vehicle}</span>{i.drvName || i.driver ? ' \u00b7 Conducente ' + (i.drvName || i.driver) : null}</p>
+          <div className="actions" style={{ gap: '6px' }}><span className={`pill ${i.statusCls}`}>{i.status}</span>{i.riskLabel ? <span className={`pill ${i.riskCls}`}>{i.riskLabel}</span> : null}</div>
+          <p className="small">{i.etaLabel}{' '}<span className="num strong">{i.eta}</span>{' '}<span className="xs muted">{i.status === 'Consegnato' ? null : i.delayTxt}</span></p>
           {v.moving ? <p className="xs muted">{'Posizione simulata in tempo reale'}</p> : null}
           {mode === 'dash' && v.pick ? <button type="button" className="btn btn-primary btn-sm" onClick={v.pick}>{'Apri dettaglio'}</button> : null}
         </div>
@@ -132,7 +174,7 @@ function VehicleMarker({ v, pos, mode, cls, isNav }) {
   );
 }
 
-function StopMarker({ st, mode }) {
+function StopMarker({ st, mode, off }) {
   const map = useMap();
   const handlers = useMemo(() => ({
     click: () => {
@@ -141,13 +183,13 @@ function StopMarker({ st, mode }) {
     }
   }), [st, mode]);
   return (
-    <Marker position={st.ll} icon={icon('mk-stop', 'Sosta', false)} eventHandlers={handlers} title={st.aria}>
+    <Marker position={st.ll} icon={icon('mk-stop', 'Sosta', false, off)} eventHandlers={handlers} title={st.aria}>
       <Tooltip direction="top" offset={[0, -12]}>{st.name}</Tooltip>
     </Marker>
   );
 }
 
-export default function FleetMap({ data, mode = 'map', selId = null, variant = 'fleet', showStops = false, onLeft = null }) {
+export default function FleetMap({ data, mode = 'map', selId = null, variant = 'fleet', showStops = false, onLeft = null, pageScroll = false }) {
   const geo = (data && data.geo) || [];
   const [tick, setTick] = useState(0);
   const posRef = useRef({});
@@ -209,7 +251,7 @@ export default function FleetMap({ data, mode = 'map', selId = null, variant = '
         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" referrerPolicy="strict-origin-when-cross-origin" attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors' maxZoom={19} />
         <FitAndResize bounds={bounds} navCenter={navCenter} />
         <Recenter selId={selId} posRef={posRef} />
-        {mode === 'dash' ? <WheelScrollsPage /> : null}
+        {mode === 'dash' || pageScroll ? <WheelScrollsPage /> : null}
         {vehicles.map((v) => (
           <React.Fragment key={'r-' + v.id}>
             <Polyline positions={roads(v.id, v.path)} pathOptions={{ color: '#FFFFFF', weight: isNav ? 10 : variant === 'route' ? 7 : 6, opacity: 0.95 }} interactive={false} />
@@ -227,8 +269,7 @@ export default function FleetMap({ data, mode = 'map', selId = null, variant = '
             <Tooltip direction={k ? 'right' : 'left'} permanent={true} className="lf-city">{k ? v.info.destCity : v.info.originCity}</Tooltip>
           </CircleMarker>
         ))) : null}
-        {stops.map((st, k) => <StopMarker key={'s-' + k} st={st} mode={mode} />)}
-        {vehicles.map((v) => <VehicleMarker key={'v-' + v.id} v={v} pos={v.cur} mode={mode} isNav={isNav} cls={v.cls + (v.id === selId && mode === 'map' ? ' mk-sel' : '')} />)}
+        <Vehicles vehicles={vehicles} stops={stops} selId={selId} mode={mode} isNav={isNav} />
       </MapContainer>
     </div>
   );

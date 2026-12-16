@@ -33,10 +33,12 @@ export default function NavMap({ pos, heading, ahead, done, ferry, stops }) {
         const el = document.createElement('span');
         el.className = 'nv-stop'; el.textContent = 'Sosta'; el.title = x.name || '';
         new maplibregl.Marker({ element: el }).setLngLat([x.ll[1], x.ll[0]]).addTo(map);
+        el.setAttribute('aria-label', 'Sosta consigliata' + (x.name ? ': ' + x.name : '')); // addTo mette «Map marker»
       });
       const el = document.createElement('span');
       el.className = 'nv-truck'; el.innerHTML = ARROW;
       s.truck = new maplibregl.Marker({ element: el }).setLngLat([pos[1], pos[0]]).addTo(map);
+      el.setAttribute('aria-label', 'Posizione del veicolo');
       s.ready = true;
     });
     // la rotella ingrandisce attorno al camion, senza far scorrere la pagina
