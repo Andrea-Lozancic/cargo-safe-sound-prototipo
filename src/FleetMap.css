@@ -19,7 +19,7 @@
 .lf-map .lf-city{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 4px rgba(11,37,69,.2);color:#0B2545;font-weight:700;font-size:11px;padding:2px 6px}
 .lf-map .lf-city::before{display:none}
 .lf-map .leaflet-control-zoom a{color:#0B2545}
-.lf-map .leaflet-control-attribution{font-size:10px}
+.lf-map .leaflet-control-attribution{font-size:11px}
 /* vista navigatore nella pagina dettaglio spedizione */
 .nav-view .lf-map{position:absolute;inset:0;z-index:0}
 .nav-view .lf-map .leaflet-container{width:100%;height:100%;background:#F2EFE7;font-family:Inter,system-ui,sans-serif}
@@ -45,3 +45,5 @@
 .lf-navzoom button:hover{background:#F5F8FA}
 /* nella scheda del viaggio i crediti della mappa stanno sopra la pillola dell’ETA */
 .nav-view .maplibregl-ctrl-bottom-right{bottom:40px}
+/* le etichette delle mappe (z-index 500) restano dentro la mappa: non coprono barra superiore e finestre */
+.map,.cp-map,.nav-view,.drv-fullmap{isolation:isolate}
