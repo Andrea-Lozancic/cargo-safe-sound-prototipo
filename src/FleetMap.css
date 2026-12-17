@@ -47,3 +47,4 @@
 .nav-view .maplibregl-ctrl-bottom-right{bottom:40px}
 /* le etichette delle mappe (z-index 500) restano dentro la mappa: non coprono barra superiore e finestre */
 .map,.cp-map,.nav-view,.drv-fullmap{isolation:isolate}
+.nv-haz{padding:5px 12px;border-radius:999px;background:#C2410C;color:#fff;border:2px solid #fff;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(11,37,69,.35);white-space:nowrap}

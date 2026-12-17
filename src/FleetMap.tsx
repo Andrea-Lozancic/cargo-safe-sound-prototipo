@@ -7,7 +7,7 @@ import { MapContainer, TileLayer, Polyline, Marker, Popup, CircleMarker, Tooltip
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './FleetMap.css';
-import { NAV_PATHS, NAV_FERRIES } from './navRoute';
+import { NAV_PATHS, NAV_FERRIES, NAV_ALT } from './navRoute';
 import NavMap from './NavMap';
 
 const TICK_MS = 2000;
@@ -67,11 +67,11 @@ const MK_W = 78, MK_H = 30; // ingombro di un segnaposto «🚚 24021» più 4 p
 const SLOTS = [[0, 0], [0, -MK_H], [0, MK_H], [MK_W, 0], [-MK_W, 0], [0, -2 * MK_H], [0, 2 * MK_H], [MK_W, -MK_H], [-MK_W, -MK_H], [MK_W, MK_H], [-MK_W, MK_H],
   [0, -3 * MK_H], [0, 3 * MK_H], [2 * MK_W, 0], [-2 * MK_W, 0], [MK_W, -2 * MK_H], [-MK_W, -2 * MK_H], [MK_W, 2 * MK_H], [-MK_W, 2 * MK_H]]; // anelli più larghi quando a zoom basso i posti vicini sono pieni
 const RANK = { 'mk-high': 0, 'mk-mid': 1, 'mk-low': 2, 'mk-done': 3 };
-function declutter(items) { // items: [{ id, p: [x, y] px, rank }] → { id: [dx, dy] }
+function declutter(items) { // items: [{ id, p: [x, y] px, rank, w }] → { id: [dx, dy] }
   const placed = [], out = {};
   items.slice().sort((a, b) => a.rank - b.rank).forEach((it) => {
-    const slot = SLOTS.find(([dx, dy]) => placed.every((q) => Math.abs(it.p[0] + dx - q[0]) >= MK_W || Math.abs(it.p[1] + dy - q[1]) >= MK_H)) || [0, 0];
-    placed.push([it.p[0] + slot[0], it.p[1] + slot[1]]);
+    const w = it.w || MK_W, slot = SLOTS.find(([dx, dy]) => placed.every((q) => Math.abs(it.p[0] + dx - q[0]) >= (w + q[2]) / 2 || Math.abs(it.p[1] + dy - q[1]) >= MK_H)) || [0, 0];
+    placed.push([it.p[0] + slot[0], it.p[1] + slot[1], w]);
     out[it.id] = slot;
   });
   return out;
@@ -85,7 +85,7 @@ function Vehicles({ vehicles, stops = [], selId, mode, isNav }) {
   // le soste entrano nel calcolo per ultime: si spostano loro, mai i veicoli
   const off = isNav ? {} : declutter(vehicles.map((v) => {
     const pt = map.project(v.cur, z);
-    return { id: v.id, p: [pt.x, pt.y], rank: v.id === selId ? -1 : (RANK[v.cls.split(' ')[0]] ?? 2) };
+    return { id: v.id, p: [pt.x, pt.y], rank: v.id === selId ? -1 : (RANK[v.cls.split(' ')[0]] ?? 2), w: Math.max(MK_W, 34 + v.label.length * 7) }; // etichette lunghe (tempo all'arrivo) occupano più spazio
   }).concat(stops.map((st, k) => { const pt = map.project(st.ll, z); return { id: 's-' + k, p: [pt.x, pt.y], rank: 9 }; })));
   const lead = (ll, o) => <Polyline positions={[ll, map.unproject(map.project(ll, z).add(o), z)]} pathOptions={{ color: '#0B2545', weight: 1.5, opacity: 0.8 }} interactive={false} />;
   return stops.map((st, k) => {
@@ -189,23 +189,35 @@ function StopMarker({ st, mode, off }) {
   );
 }
 
-export default function FleetMap({ data, mode = 'map', selId = null, variant = 'fleet', showStops = false, onLeft = null, pageScroll = false }) {
+export default function FleetMap({ data, mode = 'map', selId = null, variant = 'fleet', showStops = false, onLeft = null, pageScroll = false, paused = false, reroute = null }) {
   const geo = (data && data.geo) || [];
   const [tick, setTick] = useState(0);
   const posRef = useRef({});
 
   const isNav = variant === 'nav';
   useEffect(() => {
+    if (paused) return; // camion fermo: la posizione resta dov'e' e riparte da li'
     const h = setInterval(() => setTick((t) => t + 1), isNav ? NAV_TICK_MS : TICK_MS);
     return () => clearInterval(h);
-  }, [isNav]);
+  }, [isNav, paused]);
 
+  // ricalcolo simulato (solo navigatore): il tratto tra i due punti della A1 diventa la deviazione
+  const alt = isNav && reroute && reroute.alt;
   const base = useMemo(() => geo.map((g0) => {
-    const g = NAV_PATHS[g0.id] ? Object.assign({}, g0, { path: NAV_PATHS[g0.id] }) : g0; // il percorso segue le strade reali in tutte le mappe
+    const P = NAV_PATHS[g0.id], A = alt && P && NAV_ALT[g0.id];
+    const g = P ? Object.assign({}, g0, { path: A ? P.slice(0, A.at).concat(A.via, P.slice(A.to + 1)) : P }) : g0; // il percorso segue le strade reali in tutte le mappe
     const cum = measure(g.path);
     const start = g.delivered ? 1 : g.waiting ? 0 : project(g.path, cum, g.pos);
     return Object.assign({}, g, { cum, start });
-  }), [data, isNav]);
+  }), [data, isNav, alt]);
+
+  // se il camion ha gia' passato il bivio, la simulazione lo rimette 3 km prima dell'uscita
+  useEffect(() => {
+    const g = base[0], A = g && alt && NAV_ALT[g.id];
+    if (!A) return;
+    const d = g.start * g.cum[g.cum.length - 1];
+    if (d + tick * NAV_DEG_PER_TICK > g.cum[A.at]) setTick(Math.max(0, Math.floor((g.cum[A.at] - 0.03 - d) / NAV_DEG_PER_TICK)));
+  }, [alt]);
 
   const vehicles = base.map((g) => {
     const f = g.moving ? Math.min(MAX_F, g.start + tick * (isNav ? NAV_DEG_PER_TICK / g.cum[g.cum.length - 1] : STEP)) : g.start;
@@ -236,10 +248,11 @@ export default function FleetMap({ data, mode = 'map', selId = null, variant = '
   const navCenter = isNav && vehicles[0] ? vehicles[0].cur : null;
   // il navigatore usa una mappa vettoriale a parte; qui restano la simulazione del movimento e i dati
   if (isNav && vehicles[0]) {
-    const v = vehicles[0], f = NAV_FERRIES[v.id];
+    const v = vehicles[0], f = NAV_FERRIES[v.id], A = reroute && NAV_ALT[v.id];
+    const rr = A ? { label: reroute.label, haz: A.haz, via: alt ? A.via : null, avoid: alt ? NAV_PATHS[v.id].slice(A.at, A.to + 1) : null } : null;
     return (
       <div className="lf-map" role="region" aria-label={data ? data.aria : 'Mappa'}>
-        <NavMap pos={v.cur} heading={v.heading} ahead={roads(v.id, v.path)} done={roads(v.id, v.done)} ferry={f ? v.path.slice(f[0], f[1] + 1) : null} stops={stops} />
+        <NavMap pos={v.cur} heading={v.heading} ahead={roads(v.id, v.path)} done={roads(v.id, v.done)} ferry={f ? v.path.slice(f[0], f[1] + 1) : null} stops={stops} rr={rr} />
       </div>
     );
   }
